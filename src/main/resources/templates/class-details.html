@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <title th:text="${class.classType} + ' Details'">Class Details</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container" style="max-width: 900px; margin: 30px auto; padding: 20px;">
+
+    <div style="margin-bottom: 25px;">
+        <a th:href="@{/classes}" style="text-decoration: none; color: #3498db; font-weight: 600;">&larr; Back to Schedule</a>
+    </div>
+
+    <div th:if="${param.success}" class="alert alert-success" th:text="${param.success}"></div>
+    <div th:if="${param.error}" class="alert alert-error" th:text="${param.error}"></div>
+
+    <div class="class-header" style="background: #fff; padding: 30px; border-radius: 12px; border-left: 6px solid #3498db; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+        <h1 th:text="${class.classType}" style="margin: 0; font-size: 2.2rem;">Class Type</h1>
+        <p style="font-size: 1.1rem; color: #666; margin-top: 10px;">
+            Taught by <strong th:text="${class.instructor}">Instructor</strong>
+        </p>
+    </div>
+
+    <div class="class-info-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px;">
+
+        <div class="card">
+            <h3>Schedule & Details</h3>
+            <p><strong>Date:</strong> <span th:text="${#temporals.format(class.time, 'EEEE, MMMM d, yyyy')}"></span></p>
+            <p><strong>Time:</strong> <span th:text="${#temporals.format(class.time, 'HH:mm')}"></span></p>
+            <p><strong>Duration:</strong> <span th:text="${class.duration}">60</span> mins</p>
+            <p><strong>Price:</strong> $<span th:text="${class.price}">20</span></p>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #2ecc71;">
+            <h3>Registration</h3>
+            <p><strong>Available Spots:</strong>
+                <span th:text="${class.capacity - class.bookedPlaces}" style="font-weight: bold; font-size: 1.3rem;"></span>
+            </p>
+
+            <div style="margin-top: 20px;">
+                <div sec:authorize="isAnonymous()">
+                    <a th:href="@{/login}" class="btn-primary" style="display: block; text-align: center; text-decoration: none;">Log In to Book</a>
+                </div>
+
+                <div th:if="${class.bookedPlaces >= class.capacity}" class="alert alert-error" style="text-align: center;">
+                    This class is fully booked.
+                </div>
+
+                <div sec:authorize="isAuthenticated()" th:if="${class.bookedPlaces < class.capacity}">
+                    <div th:if="${!isBooked}">
+                        <form th:action="@{/bookings/book/{id}(id=${class.id})}" method="post">
+                            <button type="submit" class="btn-primary" style="width: 100%;">Book My Spot</button>
+                        </form>
+                    </div>
+                    <div th:if="${isBooked}">
+                        <p style="color: #27ae60; font-weight: bold; text-align: center;">✓ You are registered!</p>
+                        <form th:action="@{/bookings/cancel/{id}(id=${class.id})}" method="post">
+                            <button type="submit" class="btn-danger" style="width: 100%; margin-top: 10px;">Cancel Booking</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> </body>
+</html>

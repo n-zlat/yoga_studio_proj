@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <title>Admin: Manage Schedule</title>
+    <style>
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            display: block;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        .form-group input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .admin-table th, .admin-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+        .btn-delete {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        input[type="datetime-local"] {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            height: 45px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container">
+    <h2>Admin: Add New Class</h2>
+
+    <div class="card">
+        <form th:action="@{/admin/classes}" th:object="${newClass}" method="post">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="classType">Class Type</label>
+                    <input type="text" id="classType" th:field="*{classType}" placeholder="e.g. Vinyasa Flow" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="instructor">Instructor</label>
+                    <input type="text" id="instructor" th:field="*{instructor}" placeholder="Teacher Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Date & Time</label>
+                    <input type="text" id="time" th:field="*{time}" placeholder="Select Date & Time" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Duration (Minutes)</label>
+                    <input type="number" id="duration" th:field="*{duration}" placeholder="60" min="20" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price</label>
+                    <input type="text" id="price" th:field="*{price}" placeholder="e.g. $15.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="capacity">Max Capacity</label>
+                    <input type="number" id="capacity" th:field="*{capacity}" min="1" placeholder="20" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary">Publish Class to Schedule</button>
+        </form>
+    </div>
+
+    <hr style="margin: 40px 0;">
+
+    <h2>Current Schedule</h2>
+    <table class="admin-table">
+        <thead>
+        <tr>
+            <th>Class Type</th>
+            <th>Instructor</th>
+            <th>Time</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${classes}">
+            <td th:text="${c.classType}">Type</td>
+            <td th:text="${c.instructor}">Instructor</td>
+            <td th:text="${#temporals.format(c.time, 'MMM dd, yyyy HH:mm')}">Time</td>
+            <td th:text="${c.price}">Price</td>
+            <td>
+                <form th:action="@{/admin/classes/delete/{id}(id=${c.id})}" method="post"
+                      onsubmit="return confirm('Delete this class? This will also cancel all bookings for it.');">
+                    <button type="submit" class="btn-delete">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(classes)}">
+            <td colspan="5" style="text-align: center; color: #777;">No classes scheduled yet.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    flatpickr("#time", {
+        enableTime: true,
+        dateFormat: "Y-m-d H:i",
+        time_24hr: true,
+        minuteIncrement: 30,
+        defaultDate: new Date().toISOString().slice(0, 16)
+    });
+</script>
+
+</body>
+</html>

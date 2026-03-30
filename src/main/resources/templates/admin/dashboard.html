@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <title>Admin Dashboard</title>
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .admin-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.2s;
+            border-top: 5px solid #3498db;
+        }
+        .admin-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            display: block;
+            margin: 10px 0;
+        }
+        .btn-admin {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .btn-admin:hover { background: #2980b9; }
+
+        .blog-theme { border-top-color: #e67e22; }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container">
+    <header style="margin-bottom: 40px;">
+        <h1>Studio Management Dashboard</h1>
+        <p>Welcome, Admin. Select a section to manage your content.</p>
+    </header>
+
+    <div class="dashboard-grid">
+        <div class="admin-card">
+            <div style="font-size: 3rem;">🧘‍♂️</div>
+            <h3>Yoga Schedule</h3>
+            <span class="stat-number" th:text="${classCount}">0</span>
+            <p>Active classes in the system.</p>
+            <a th:href="@{/admin/classes}" class="btn-admin">Manage Classes</a>
+        </div>
+
+        <div class="admin-card blog-theme">
+            <div style="font-size: 3rem;">✍️</div>
+            <h3>Studio Blog</h3>
+            <span class="stat-number" th:text="${blogCount}">0</span>
+            <p>Articles published to the community.</p>
+            <a th:href="@{/admin/blog}" class="btn-admin" style="background: #e67e22;">Manage Blog</a>
+        </div>
+
+        <div class="admin-card" style="border-top-color: #2ecc71;">
+            <div style="font-size: 3rem;">⚙️</div>
+            <h3>Quick Actions</h3>
+            <div style="text-align: left; margin-top: 20px;">
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 10px;">
+                        <a th:href="@{/}" style="color: #2ecc71; text-decoration: none;">➜ View Live Site</a>
+                    </li>
+                    <li style="margin-bottom: 10px;">
+                        <a th:href="@{/classes}" style="color: #2ecc71; text-decoration: none;">➜ Check Schedule View</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

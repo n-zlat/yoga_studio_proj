@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="header-css">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar" class="main-nav">
+    <div class="nav-container">
+        <div class="nav-brand">
+            <a th:href="@{/}">Yoga Studio</a>
+        </div>
+
+        <div class="nav-links">
+            <a th:href="@{/classes}">Schedule</a>
+            <a th:href="@{/blog}">Blog</a>
+
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/dashboard}">Admin Panel</a>
+
+            <span sec:authorize="isAuthenticated()" class="user-group">
+                <a th:href="@{/bookings/my-bookings}" style="color: #f39c12; margin-right: 15px;">My Bookings</a>
+
+                <span class="user-info">
+                    Welcome, <span th:text="${#authentication.name}">User</span>
+                </span>
+
+                <form th:action="@{/logout}" method="post" style="display: inline; margin-left: 10px;">
+                    <button type="submit" class="btn-primary">Logout</button>
+                </form>
+            </span>
+
+            <a sec:authorize="isAnonymous()" th:href="@{/login}" class="btn-login">Login</a>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

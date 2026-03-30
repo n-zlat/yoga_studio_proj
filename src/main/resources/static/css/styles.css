@@ -1,0 +1,296 @@
+
+/* theme colors */
+:root {
+    --cream: #fdf6f0;
+    --beige: #e8d8c3;
+    --blue: #6fa3a9;
+    --dark-blue: #2f4858;
+    --text: #2c2c2c;
+    --muted: #777;
+    --white: #ffffff;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* layout*/
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+}
+
+
+/* navigation */
+.main-nav {
+    background: var(--white);
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand a {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--dark-blue);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark-blue);
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+/* index */
+.hero {
+    text-align: center;
+    padding: 100px 20px 60px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: var(--muted);
+}
+
+/* grid*/
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* cards */
+.card {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Card sections */
+.card-content {
+    flex-grow: 1;
+}
+
+.card-footer {
+    margin-top: 15px;
+}
+
+/* blog*/
+.post-meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.post-excerpt {
+    color: #444;
+    font-size: 0.95rem;
+}
+
+/* buttons */
+.btn-primary, .btn-secondary, .btn-danger {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--dark-blue);
+}
+
+.btn-secondary {
+    background: var(--beige);
+    color: var(--dark-blue);
+}
+
+.btn-secondary:hover {
+    background: #dcc8ae;
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+/* forms */
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    margin: 8px 0 15px;
+}
+
+label {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* alerts */
+.alert {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.alert-success {
+    background: #d4edda;
+}
+
+.alert-error {
+    background: #f8d7da;
+}
+
+
+/*section title*/
+.section-title {
+    margin-bottom: 25px;
+    color: var(--dark-blue);
+}
+
+/* links and buttons */
+
+.link {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.button-group {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* yoga class */
+.card-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+.card h2 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+.section {
+    padding: 60px 0;
+}
+
+.section-alt {
+    background: #f8f9fb;
+    padding: 60px 0;
+}
+
+
+.container-wide {
+    width: 95%;
+    max-width: 1600px;
+    margin: 40px auto;
+}
+
+/* spacing to titles */
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 8px;
+}
+
+/* cards */
+.card {
+    background: var(--white);
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: all 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+/* forms */
+.card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.card {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}

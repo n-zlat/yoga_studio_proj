@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Yoga Classes</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<!-- NAVBAR FRAGMENT -->
+<div th:replace="fragments/header :: navbar"></div>
+
+<div class="section">
+    <div class="container-wide">
+
+        <h1 class="section-title">Class Schedule</h1>
+
+        <div class="grid">
+
+            <div th:each="c : ${classes}" class="card">
+
+                <h2 th:text="${c.classType}">Yoga Class</h2>
+
+                <p>
+                    <strong>Instructor:</strong>
+                    <span th:text="${c.instructor}"></span>
+                </p>
+
+                <p>
+                    <strong>When:</strong>
+                    <span th:text="${#temporals.format(c.time, 'EEEE, HH:mm')}"></span>
+                </p>
+
+                <p>
+                    <strong>Available Spots:</strong>
+                    <span th:text="${c.capacity - c.bookedPlaces}"></span>
+                </p>
+
+                <div style="margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap;">
+
+                    <a th:href="@{/classes/{id}(id=${c.id})}" class="btn-secondary">
+                        Details
+                    </a>
+
+                    <form th:action="@{/bookings/book/{id}(id=${c.id})}" method="post">
+                        <button class="btn-primary"
+                                th:disabled="${c.bookedPlaces >= c.capacity}">
+                            Book
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

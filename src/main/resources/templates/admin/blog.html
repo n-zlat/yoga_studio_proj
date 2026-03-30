@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <title>Admin: Blog Management</title>
+</head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container">
+    <h1>Blog Management</h1>
+
+    <div class="card" style="margin-bottom: 40px;">
+        <h3>Create a New Post</h3>
+        <form th:action="@{/blog/new}" method="post" th:object="${newPost}">
+            <div th:if="${#fields.hasErrors('*')}" class="alert alert-error">
+                Please correct the errors in the form.
+            </div>
+
+            <div>
+                <label>Title</label>
+                <label>
+                    <input type="text" th:field="*{title}" placeholder="Enter post title..." required>
+                </label>
+            </div>
+            <div>
+                <label>Content</label>
+                <label>
+                    <textarea th:field="*{content}" rows="8" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ccc;" placeholder="Write your post here..." required></textarea>
+                </label>
+            </div>
+            <input type="hidden" name="author" th:value="${#authentication.name}">
+
+            <button type="submit" class="btn-primary">Publish Post</button>
+        </form>
+    </div>
+
+    <h2>Existing Posts</h2>
+    <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 20px; background: white;">
+            <thead style="background: #2c3e50; color: white;">
+            <tr>
+                <th style="padding: 12px; text-align: left;">Date</th>
+                <th style="padding: 12px; text-align: left;">Title</th>
+                <th style="padding: 12px; text-align: left;">Author</th>
+                <th style="padding: 12px; text-align: center;">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="post : ${posts}" style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 12px;" th:text="${#temporals.format(post.createdAt, 'dd/MM/yy')}"></td>
+                <td style="padding: 12px; font-weight: bold;" th:text="${post.title}"></td>
+                <td style="padding: 12px;" th:text="${post.author}"></td>
+                <td style="padding: 12px; text-align: center;">
+                    <form th:action="@{/admin/blog/delete/{id}(id=${post.id})}" method="post" onsubmit="return confirm('Delete this post?');">
+                        <button type="submit" style="background: none; border: none; color: #e74c3c; cursor: pointer; text-decoration: underline;">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

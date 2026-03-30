@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${post.title}">Blog Post</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="container" style="max-width: 800px; margin: 50px auto; line-height: 1.6;">
+
+    <nav style="margin-bottom: 30px;">
+        <a href="/blog" style="text-decoration: none; color: #3498db;">&larr; Back to All Posts</a>
+    </nav>
+
+    <article>
+        <header style="margin-bottom: 40px;">
+            <h1 th:text="${post.title}" style="font-size: 2.5rem; margin-bottom: 10px;">Post Title</h1>
+            <div style="color: #7f8c8d; font-style: italic;">
+                Published on <span th:text="${#temporals.format(post.createdAt, 'MMMM d, yyyy')}">Date</span>
+                by <span th:text="${post.author}" style="font-weight: bold; color: #2c3e50;">Author</span>
+            </div>
+        </header>
+
+        <div class="blog-content" style="font-size: 1.1rem; color: #333;">
+            <div th:utext="${#strings.replace(post.content, '\n', '<br/>')}">
+                Post content goes here...
+            </div>
+        </div>
+    </article>
+
+    <hr style="margin: 50px 0; border: 0; border-top: 1px solid #eee;">
+
+    <div style="text-align: center;">
+        <p>Book one our upcoming yoga sessions!</p>
+        <a href="/classes" class="btn-primary">View Class Schedule</a>
+    </div>
+</div>
+</body>
+</html>

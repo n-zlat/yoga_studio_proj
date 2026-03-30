@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="section">
+    <div class="container-wide">
+
+        <h1 class="section-title">My Bookings</h1>
+
+        <div class="grid">
+
+            <div th:each="c : ${myClasses}" class="card">
+
+                <h2 th:text="${c.classType}">Class</h2>
+
+                <p>
+                    <strong>Instructor:</strong>
+                    <span th:text="${c.instructor}"></span>
+                </p>
+
+                <p>
+                    <strong>When:</strong>
+                    <span th:text="${#temporals.format(c.time, 'EEEE, HH:mm')}"></span>
+                </p>
+
+                <p>
+                    <strong>Spots:</strong>
+                    <span th:text="${c.capacity - c.bookedPlaces}"></span>
+                </p>
+
+                <form th:action="@{/bookings/cancel/{id}(id=${c.id})}" method="post">
+                    <button class="btn-danger">Cancel</button>
+                </form>
+
+            </div>
+
+        </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

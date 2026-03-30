@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <title>FeelGood Yoga Studio</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="hero">
+    <h1>FeelGood Yoga Studio</h1>
+
+    <p>Find what feels good. Book your next session today.</p>
+
+<div class="container">
+    <h2 class="section-title">Featured Classes</h2>
+
+    <div class="grid">
+        <div th:each="yogaClass, iterStat : ${classes}"
+             th:if="${iterStat.index < 3}"
+             class="card">
+
+            <h3 th:text="${yogaClass.classType}">Yoga</h3>
+            <p th:text="${yogaClass.instructor}">Instructor</p>
+            <p>
+                <strong th:text="${#temporals.format(yogaClass.time, 'HH:mm')}">10:00</strong>
+            </p>
+
+            <a th:href="@{/classes/{id}(id=${yogaClass.id})}" class="link">
+                Details →
+            </a>
+        </div>
+    </div>
+</div>
+</div>
+
+</body>
+</html>

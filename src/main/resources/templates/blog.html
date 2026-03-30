@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Blog</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<div class="section-alt">
+    <div class="container-wide">
+
+        <h1 class="section-title">Latest from the Studio</h1>
+
+        <div class="grid">
+
+            <div th:each="post : ${blogPage.content}" class="card">
+
+                <h2 class="section-title" th:text="${post.title}">Blog Title</h2>
+
+                <p>
+                    <span th:text="${#temporals.format(post.createdAt, 'MMM d, yyyy')}"></span>
+                    •
+                    <span th:text="${post.author}"></span>
+                </p>
+
+                <p th:text="${#strings.abbreviate(post.content, 120)}"></p>
+
+                <div style="margin-top: auto;">
+                    <a th:href="@{/blog/{id}(id=${post.id})}" class="btn-primary">
+                        Read Full Post
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
